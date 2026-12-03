@@ -468,13 +468,17 @@ RoutingId RoutingGraph::find_machxo2_global_position(int row, int col, const std
         // The remaining two globals should come from BRANCHES from the right.
         // But since we run into the chip's edge, we route them to the current
         // column (and only the current column!) here.
-        if(col > 1)
+        // Column 0 is checked last.
+        if(col > 2)
             candidate_cols.push_back(col - 2);
-        if(col > 0)
+        if(col > 1)
             candidate_cols.push_back(col - 1);
-        candidate_cols.push_back(col);
+        if(col > 0)
+            candidate_cols.push_back(col);
         if(col < max_col)
             candidate_cols.push_back(col + 1);
+        if(col <= 2)
+            candidate_cols.push_back(0);
 
         for(auto curr_col : candidate_cols) {
             const std::vector<int> & ud_conns_in_col = global_data_machxo2->ud_conns[curr_col];
