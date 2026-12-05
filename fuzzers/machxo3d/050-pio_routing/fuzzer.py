@@ -22,6 +22,9 @@ def nn_filter(net, netnames):
 # Also ignore edge connections.
 # TODO: We should probably ignore KEEP connections too, but right now am unsure.
 def fc_filter(arc, netnames):
+    # BCSLEWRATE is one wire per bank, offset depends on position
+    if "BCSLEWRATE" in arc[0] or "BCSLEWRATE" in arc[1]:
+        return False
     return not jofx_re.match(arc[0]) and not (nets.general_routing_re.match(arc[0]) and nets.general_routing_re.match(arc[1]))
 
 # Bank of None means that the I/O connections are in another tile.
