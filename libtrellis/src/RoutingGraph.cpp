@@ -243,7 +243,9 @@ RoutingId RoutingGraph::globalise_net_machxo2(int row, int col, const std::strin
                           db_name.find("JIN") != string::npos ||
                           db_name.find("JIP") != string::npos ||
                           // Connections to global mux
-                          db_name.find("JINCK") != string::npos
+                          db_name.find("JINCK") != string::npos ||
+                          // DLLDEL sites
+                          db_name.find("DLLDEL") != string::npos
                       );
 
                       if((id.loc.x == -1) && pio_wire)
@@ -270,7 +272,9 @@ RoutingId RoutingGraph::globalise_net_machxo2(int row, int col, const std::strin
                           db_name.find("JIN") != string::npos ||
                           db_name.find("JIP") != string::npos ||
                           // Connections to global mux
-                          db_name.find("JINCK") != string::npos
+                          db_name.find("JINCK") != string::npos ||
+                          // DLLDEL sites
+                          db_name.find("DLLDEL") != string::npos
                       );
 
                       // Same deal as left side, except the position exceeds
