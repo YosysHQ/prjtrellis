@@ -45,7 +45,7 @@ def main(args):
     with args.infile as csvf:
         for line in csvf:
             trline = line.strip()
-            splitline = trline.split(",")
+            splitline = [field.strip() for field in trline.split(",")]
             if len(splitline) < (pkg_index_start + 1):
                 continue
             if len(splitline[0].strip()) == 0:
