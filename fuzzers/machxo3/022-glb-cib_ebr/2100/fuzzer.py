@@ -29,7 +29,7 @@ jobs = [
     (FuzzConfig(job="CIB0_EBR0_END0_UPDOWN", family="MachXO3", device="LCMXO3LF-2100C", ncl="tap.ncl",
                       tiles=["CIB_R8C1:CIB_EBR_DUMMY_END3"]), flatten_nets((8,1))),
     (FuzzConfig(job="CIB0_EBR2_END1_UPDOWN", family="MachXO3", device="LCMXO3LF-2100C", ncl="tap.ncl",
-                      tiles=["CIB_R8C26:CIB_EBR2_END0"]), flatten_nets((8,26)))
+                      tiles=["CIB_R8C26:CIB_EBR2_END1"]), flatten_nets((8,26)))
 ]
 
 def main(args):
