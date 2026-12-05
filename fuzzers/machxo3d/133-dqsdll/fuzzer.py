@@ -92,7 +92,7 @@ def main():
        netlist.append(("{}_{}ECLK1".format(rc, side), "sink"))
        netlist.append(("{}_CLK_DQSDLL".format(rc), "sink"))
        netlist.append(("{}_DQSDLLCLK".format(rc), "driver"))
-       netlist.append(("{}_JDIVOSC_DQSDLLTEST".format(rc), "sink"))
+       netlist.append(("{}_JDIVOSC_DQSDLLTEST".format(rc), "driver"))
        netlist.append(("{}_JDQSDEL_DQSDLL".format(rc), "driver"))
        netlist.append(("{}_JDQSDLLSCLK".format(rc), "driver"))
        netlist.append(("{}_JFREEZE_DQSDLL".format(rc), "sink"))
