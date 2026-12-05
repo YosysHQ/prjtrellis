@@ -230,7 +230,7 @@ vector<TileInfo> get_device_tilegrid(const DeviceLocator &part) {
     return tilesInfo;
 }
 
-static unordered_map<TileLocator, shared_ptr<TileBitDatabase>> bitdb_store;
+static unordered_map<string, shared_ptr<TileBitDatabase>> bitdb_store;
 #ifndef NO_THREADS
 static mutex bitdb_store_mutex;
 #endif
@@ -239,14 +239,15 @@ shared_ptr<TileBitDatabase> get_tile_bitdata(const TileLocator &tile) {
 #ifndef NO_THREADS
     lock_guard <mutex> bitdb_store_lg(bitdb_store_mutex);
 #endif
-    if (bitdb_store.find(tile) == bitdb_store.end()) {
-        assert(!db_root.empty());
-        string bitdb_path = db_root + "/" + tile.family + "/tiledata/" + tile.tiletype + "/bits.db";
+    assert(!db_root.empty());
+    string bitdb_path = db_root + "/" + tile.family + "/tiledata/" + tile.tiletype + "/bits.db";
+    auto found = bitdb_store.find(bitdb_path);
+    if (found == bitdb_store.end()) {
         shared_ptr <TileBitDatabase> bitdb{new TileBitDatabase(bitdb_path)};
-        bitdb_store[tile] = bitdb;
+        bitdb_store[bitdb_path] = bitdb;
         return bitdb;
     } else {
-        return bitdb_store.at(tile);
+        return found->second;
     }
 }
 
