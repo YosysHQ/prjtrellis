@@ -75,5 +75,14 @@ def main():
                                                         nonlocal_prefix="4300_",
                                                         netdir_override=override_dict)
 
+    # Fixing RDLLDEL job disabled above
+    # R1C29_JDQSDEL_DQSDLL -> R11C33_JDQSDEL0_DLLDEL in Diamond dump.
+    db = pytrellis.get_tile_bitdata(pytrellis.TileLocator("MachXO3", "LCMXO3LF-4300C", "CIB_EBR2_END1"))
+    fc = pytrellis.FixedConnection()
+    fc.sink = "E1_JDQSDEL0_DLLDEL"
+    fc.source = "4300_N10W3_JDQSDEL_DQSDLL"
+    db.add_fixed_conn(fc)
+    db.save()
+
 if __name__ == "__main__":
     main()

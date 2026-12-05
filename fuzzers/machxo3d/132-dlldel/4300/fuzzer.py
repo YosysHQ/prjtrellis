@@ -5,13 +5,13 @@ import fuzzloops
 import interconnect
 
 jobs = [
-#        (FuzzConfig(job="TDLLDEL", family="MachXO3D", device="LCMXO3D-4300HC", ncl="empty.ncl",
-#                    tiles=["PT16:PIC_T_DUMMY_VIQ"]), [("TDLLDEL0", "R0C16"), ("TDLLDEL1", "R0C16")]),
-#        (FuzzConfig(job="BDLLDEL", family="MachXO3D", device="LCMXO3D-4300HC", ncl="empty.ncl",
-#                    tiles=["PB16:PIC_B_DUMMY_VIQ_VREF"]), [("BDLLDEL0", "R22C16"), ("BDLLDEL1", "R22C16")]),
-#
-#        (FuzzConfig(job="LDLLDEL", family="MachXO3D", device="LCMXO3D-4300HC", ncl="empty.ncl",
-#                    tiles=["CIB_R11C1:CIB_EBR0_END1"]), [("LDLLDEL0", "R11C0"), ("LDLLDEL1", "R11C0"), ("LDLLDEL2", "R11C0")]),
+        (FuzzConfig(job="TDLLDEL", family="MachXO3D", device="LCMXO3D-4300HC", ncl="empty.ncl",
+                    tiles=["PT16:PIC_T_DUMMY_VIQ"]), [("TDLLDEL0", "R0C16"), ("TDLLDEL1", "R0C16")]),
+        (FuzzConfig(job="BDLLDEL", family="MachXO3D", device="LCMXO3D-4300HC", ncl="empty.ncl",
+                    tiles=["PB16:PIC_B_DUMMY_VIQ_VREF"]), [("BDLLDEL0", "R22C16"), ("BDLLDEL1", "R22C16")]),
+
+        (FuzzConfig(job="LDLLDEL", family="MachXO3D", device="LCMXO3D-4300HC", ncl="empty.ncl",
+                    tiles=["CIB_R11C1:CIB_EBR0_END1"]), [("LDLLDEL0", "R11C0"), ("LDLLDEL1", "R11C0"), ("LDLLDEL2", "R11C0")]),
         # This one is strange since it does not go E1 but it is on location
         (FuzzConfig(job="RDLLDEL", family="MachXO3D", device="LCMXO3D-4300HC", ncl="empty.ncl",
                     tiles=["R11C33:CIB_EBR2_END1"]), [("RDLLDEL0", "R11C33")]),
