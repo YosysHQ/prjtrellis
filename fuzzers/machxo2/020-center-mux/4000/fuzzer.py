@@ -19,6 +19,8 @@ def fc_filter_dcc(a, n):
 
 # The relevant tiles were inferred from the center_mux experiment.
 # Asterisk means "the fuzzer generated connects with non-local prefixes".
+pclkcibmid = ["R11C16_JPCLKCIBMID2", "R11C16_JPCLKCIBMID3"]
+
 jobs = [
         # *
         {
@@ -59,7 +61,7 @@ jobs = [
         },
 
         {
-            "netnames" : hfsn_cib + hfsn_out + global_cib + global_out + pll + clock_pin,
+            "netnames" : hfsn_cib + hfsn_out + [n for n in global_cib if n not in pclkcibmid] + global_out + pll + clock_pin,
             "cfg" : FuzzConfig(job="GLOBAL_HFSN", family="MachXO2", device="LCMXO2-4000HC", ncl="center-mux.ncl",
                       tiles=["CENTER11:CENTER_EBR_CIB_4K", "CENTER_EBR24:CENTER_EBR",
                              "CENTER14:CENTER8", "CENTER13:CENTER7", "CENTER12:CENTER6",
@@ -82,6 +84,18 @@ jobs = [
             "overrides" : defaultdict(lambda : str("sink")),
             "fc_filter" : fc_filter_all
         },
+        # JCLK0/1 of this tile drive JPCLKCIBMID2/3 only on this device
+        {
+            "netnames" : pclkcibmid,
+            "cfg" : FuzzConfig(job="GLOBAL_PCLKCIBMID", family="MachXO2", device="LCMXO2-4000HC", ncl="center-mux.ncl",
+                      tiles=["CENTER11:CENTER_EBR_CIB_4K", "CENTER_EBR24:CENTER_EBR",
+                             "CENTER14:CENTER8", "CENTER13:CENTER7", "CENTER12:CENTER6",
+                             "CENTER9:CENTERB", "CENTER10:CENTERC"]),
+            "prefix" : "4000_",
+            "fc_prefix" : "4000_",
+            "overrides" : defaultdict(lambda : str("sink")),
+            "fc_filter" : fc_filter_all
+        },
 ]
 
 
@@ -95,6 +109,7 @@ def main(args):
                                                      netname_filter_union=False,
                                                      netdir_override=job["overrides"],
                                                      nonlocal_prefix=job["prefix"],
+                                                     fc_prefix=job.get("fc_prefix", ""),
                                                      fc_predicate=job["fc_filter"])
 
     # TODO: R11C16_JA0 --> R11C16_JCE0_DCC. But TCL also claims

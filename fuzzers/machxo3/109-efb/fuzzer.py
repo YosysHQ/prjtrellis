@@ -99,13 +99,23 @@ def main():
         netlist.append(("R1C4_JI2C2SCLO_EFB", "driver"))
         netlist.append(("R1C4_JI2C2SCLI_EFB", "sink"))
 
-        nets = [net[0] for net in netlist]
         override_dict = {net[0]: net[1] for net in netlist}
 
-        interconnect.fuzz_interconnect_with_netnames(config=cfg,      
-                                                    netnames=nets,
+        # The PLL <-> EFB links differ per device
+        pll_nets = [net[0] for net in netlist if "_JPLL" in net[0]]
+        other_nets = [net[0] for net in netlist if "_JPLL" not in net[0]]
+
+        interconnect.fuzz_interconnect_with_netnames(config=cfg,
+                                                    netnames=other_nets,
                                                     netname_filter_union=False,
                                                     bidir=True,
+                                                    nonlocal_prefix=prefix,
+                                                    netdir_override=override_dict)
+        interconnect.fuzz_interconnect_with_netnames(config=cfg,
+                                                    netnames=pll_nets,
+                                                    netname_filter_union=False,
+                                                    bidir=True,
+                                                    fc_prefix=prefix,
                                                     nonlocal_prefix=prefix,
                                                     netdir_override=override_dict)
 

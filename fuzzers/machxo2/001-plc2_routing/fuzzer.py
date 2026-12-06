@@ -21,7 +21,10 @@ def main():
     def fc_filter(arc, netnames):
         """ Ignore connections between two general routing nets. These are edge buffers which vary based on location
         and must be excluded from the CIB database.
+        Also ignore DCC connections.
         """
+        if "_DCC" in arc[0] or "_DCC" in arc[1]:
+            return False
         return not (nets.general_routing_re.match(arc[0]) and nets.general_routing_re.match(arc[1]))
 
     interconnect.fuzz_interconnect(config=cfg, location=(5, 10),

@@ -7,7 +7,7 @@ jobs = [
                     tiles=["CIB_R1C4:CIB_CFG0"]), "1200_"),
         (FuzzConfig(job="EFB_2000", family="MachXO2", device="LCMXO2-2000HC", ncl="routing_2000.ncl",
                     tiles=["CIB_R1C4:CIB_CFG0"]), "2000_"),
-        (FuzzConfig(job="EFB_4000", family="MachXO2", device="LCMXO2-2000HC", ncl="routing_4000.ncl",
+        (FuzzConfig(job="EFB_4000", family="MachXO2", device="LCMXO2-4000HC", ncl="routing_4000.ncl",
                     tiles=["CIB_R1C4:CIB_CFG0"]), "4000_"),
         (FuzzConfig(job="EFB_7000", family="MachXO2", device="LCMXO2-7000HC", ncl="routing_7000.ncl",
                     tiles=["CIB_R1C4:CIB_CFG0"]), "7000_"),
@@ -97,13 +97,23 @@ def main():
         netlist.append(("R1C4_JI2C2SCLO_EFB", "driver"))
         netlist.append(("R1C4_JI2C2SCLI_EFB", "sink"))
 
-        nets = [net[0] for net in netlist]
         override_dict = {net[0]: net[1] for net in netlist}
 
-        interconnect.fuzz_interconnect_with_netnames(config=cfg,      
-                                                    netnames=nets,
+        # The PLL <-> EFB links differ per device
+        pll_nets = [net[0] for net in netlist if "_JPLL" in net[0]]
+        other_nets = [net[0] for net in netlist if "_JPLL" not in net[0]]
+
+        interconnect.fuzz_interconnect_with_netnames(config=cfg,
+                                                    netnames=other_nets,
                                                     netname_filter_union=False,
                                                     bidir=True,
+                                                    nonlocal_prefix=prefix,
+                                                    netdir_override=override_dict)
+        interconnect.fuzz_interconnect_with_netnames(config=cfg,
+                                                    netnames=pll_nets,
+                                                    netname_filter_union=False,
+                                                    bidir=True,
+                                                    fc_prefix=prefix,
                                                     nonlocal_prefix=prefix,
                                                     netdir_override=override_dict)
 

@@ -22,6 +22,9 @@ def nn_filter(net, netnames):
 # Also ignore edge connections.
 # TODO: We should probably ignore KEEP connections too, but right now am unsure.
 def fc_filter(arc, netnames):
+    # PIC tiles contain no DCC.
+    if "_DCC" in arc[0] or "_DCC" in arc[1]:
+        return False
     # BCSLEWRATE is one wire per bank, offset depends on position
     if "BCSLEWRATE" in arc[0] or "BCSLEWRATE" in arc[1]:
         return False

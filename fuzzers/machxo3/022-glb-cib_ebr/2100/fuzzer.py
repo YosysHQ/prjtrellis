@@ -1,3 +1,4 @@
+import re
 from fuzzconfig import FuzzConfig
 import interconnect
 import pytrellis
@@ -32,6 +33,12 @@ jobs = [
                       tiles=["CIB_R8C26:CIB_EBR2_END1"]), flatten_nets((8,26)))
 ]
 
+
+dcc_re = re.compile(r'R\d+C\d+_CLK[IO]\d[TB]_DCC$')
+
+def own_dcc_only(arc, netnames):
+    return all(w in netnames for w in arc if dcc_re.match(w))
+
 def main(args):
     pytrellis.load_database("../../../../database")
 
@@ -39,6 +46,7 @@ def main(args):
         cfg, netnames = job
         cfg.setup()
         interconnect.fuzz_interconnect_with_netnames(config=cfg, netnames=netnames,
+                                                     fc_predicate=own_dcc_only,
                                                      bidir=True,
                                                      netname_filter_union=False)
 
