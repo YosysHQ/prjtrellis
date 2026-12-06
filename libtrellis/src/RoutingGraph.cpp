@@ -380,6 +380,10 @@ RoutingId RoutingGraph::find_machxo2_global_position(int row, int col, const std
         curr_global.id = ident(db_name);
         curr_global.loc.x = center.second;
         curr_global.loc.y = center.first;
+        // LCMXO2-7000 / LCMXO3-6900: center mux in CENTER_EBR_CIB_4K row
+        if(max_row == 27 && max_col == 40 &&
+           !(db_name.compare(0, 6, "G_VPRX") == 0 && db_name.find("CLKI") == std::string::npos))
+            curr_global.loc.y = 13;
         return curr_global;
 
     } else if(strategy == GlobalType::SPINE_LEFT_RIGHT) {
@@ -512,6 +516,13 @@ RoutingId RoutingGraph::find_machxo2_global_position(int row, int col, const std
         curr_global.id = ident(db_name);
         curr_global.loc.x = col;
         curr_global.loc.y = row;
+        // The oscillator output is one wire, also referenced from the PLL tiles
+        // (reference clock). Give it the position of the OSC bel: one row below
+        // the CFG0 tile (PT4) on every device that has PLLs.
+        if(db_name == "G_JOSC_OSC" && max_col >= 21) {
+            curr_global.loc.x = 3;
+            curr_global.loc.y = 1;
+        }
         return curr_global;
     } else {
         // TODO: Not fuzzed and/or handled yet!
