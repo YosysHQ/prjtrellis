@@ -4,13 +4,13 @@ import interconnect
 
 jobs = [
         (FuzzConfig(job="EFB_1200", family="MachXO2", device="LCMXO2-1200HC", ncl="routing_1200.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "1200_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "1200_"),
         (FuzzConfig(job="EFB_2000", family="MachXO2", device="LCMXO2-2000HC", ncl="routing_2000.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "2000_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "2000_"),
         (FuzzConfig(job="EFB_4000", family="MachXO2", device="LCMXO2-4000HC", ncl="routing_4000.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "4000_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "4000_"),
         (FuzzConfig(job="EFB_7000", family="MachXO2", device="LCMXO2-7000HC", ncl="routing_7000.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "7000_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "7000_"),
 ]
 
 def main():
@@ -56,6 +56,13 @@ def main():
         netlist.append(("R1C4_JPLLWEO_EFB", "driver"))
         netlist.append(("R1C4_JPLLRSTO_EFB", "driver"))
         netlist.append(("R1C4_JPLLCLKO_EFB", "driver"))
+        if prefix not in ("1200_", "2000_"):
+            # when there are 2 PLLs
+            for i in range(2):
+                netlist.append(("R1C4_PLL{}ACKIMUX".format(i), "sink"))
+                netlist.append(("R1C4_JPLL{}STBOMUX".format(i), "driver"))
+                for n in range(8):
+                    netlist.append(("R1C4_PLL{}DATI{}MUX".format(i,n), "sink"))
         
         # Timer/Counter
         netlist.append(("R1C4_JTCOC_EFB", "driver"))
@@ -100,8 +107,8 @@ def main():
         override_dict = {net[0]: net[1] for net in netlist}
 
         # The PLL <-> EFB links differ per device
-        pll_nets = [net[0] for net in netlist if "_JPLL" in net[0]]
-        other_nets = [net[0] for net in netlist if "_JPLL" not in net[0]]
+        pll_nets = [net[0] for net in netlist if "PLL" in net[0]]
+        other_nets = [net[0] for net in netlist if "PLL" not in net[0]]
 
         interconnect.fuzz_interconnect_with_netnames(config=cfg,
                                                     netnames=other_nets,

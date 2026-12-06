@@ -4,15 +4,15 @@ import interconnect
 
 jobs = [
         (FuzzConfig(job="EFB_1300", family="MachXO3", device="LCMXO3LF-1300E", ncl="routing_1300.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "1300_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "1300_"),
         (FuzzConfig(job="EFB_2100", family="MachXO3", device="LCMXO3LF-2100C", ncl="routing_2100.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "2100_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "2100_"),
         (FuzzConfig(job="EFB_4300", family="MachXO3", device="LCMXO3LF-4300C", ncl="routing_4300.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "4300_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "4300_"),
         (FuzzConfig(job="EFB_6900", family="MachXO3", device="LCMXO3LF-6900C", ncl="routing_6900.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "6900_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "6900_"),
         (FuzzConfig(job="EFB_9400", family="MachXO3", device="LCMXO3LF-9400C", ncl="routing_9400.ncl",
-                    tiles=["CIB_R1C4:CIB_CFG0"]), "9400_"),
+                    tiles=["CIB_R1C4:CIB_CFG0", "PT7:CFG3"]), "9400_"),
 ]
 
 def main():
@@ -58,6 +58,13 @@ def main():
         netlist.append(("R1C4_JPLLWEO_EFB", "driver"))
         netlist.append(("R1C4_JPLLRSTO_EFB", "driver"))
         netlist.append(("R1C4_JPLLCLKO_EFB", "driver"))
+        if prefix not in ("1300_", "2100_"):
+            # when there are 2 PLLs
+            for i in range(2):
+                netlist.append(("R1C4_PLL{}ACKIMUX".format(i), "sink"))
+                netlist.append(("R1C4_JPLL{}STBOMUX".format(i), "driver"))
+                for n in range(8):
+                    netlist.append(("R1C4_PLL{}DATI{}MUX".format(i,n), "sink"))
         
         # Timer/Counter
         netlist.append(("R1C4_JTCOC_EFB", "driver"))
@@ -102,8 +109,8 @@ def main():
         override_dict = {net[0]: net[1] for net in netlist}
 
         # The PLL <-> EFB links differ per device
-        pll_nets = [net[0] for net in netlist if "_JPLL" in net[0]]
-        other_nets = [net[0] for net in netlist if "_JPLL" not in net[0]]
+        pll_nets = [net[0] for net in netlist if "PLL" in net[0]]
+        other_nets = [net[0] for net in netlist if "PLL" not in net[0]]
 
         interconnect.fuzz_interconnect_with_netnames(config=cfg,
                                                     netnames=other_nets,
