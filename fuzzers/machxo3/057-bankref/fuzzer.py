@@ -210,7 +210,7 @@ def main(args):
     for dest in ["CIB_EBR2_END1", "CIB_EBR2_END1_10K"]:
         dbcopy.copy_enums_with_predicate("MachXO3", "LCMXO3LF-1300E", "CIB_EBR2_END0", dest, include_bank_enum)
     for dest in ["LLC0PIC_VREF3", "LLC1", "LLC2", "LLC3PIC_VREF3", "PIC_L0_VREF4", "PIC_L1_VREF4", 
-                 "PIC_L2_VREF4", "PIC_L0_VREF5", "PIC_L1_VREF5", "PIC_L2_VREF5", "PIC_L3_VREF5"]:
+                 "PIC_L2_VREF4", "PIC_L3_VREF4", "PIC_L0_VREF5", "PIC_L1_VREF5", "PIC_L2_VREF5", "PIC_L3_VREF5"]:
         dbcopy.copy_enums_with_predicate("MachXO3", "LCMXO3LF-1300E", "PIC_L0_VREF3", dest, include_bank_enum)
 
 
